@@ -1,0 +1,45 @@
+package unlar.edu.ar.repository.impl;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import unlar.edu.ar.model.Producto;
+import unlar.edu.ar.repository.GenericInMemoryRepository;
+import unlar.edu.ar.repository.ProductoRepository;
+
+public class InMemoryProductoRepository
+        extends GenericInMemoryRepository<Producto>
+        implements ProductoRepository {
+
+    @Override
+    public Producto save(Producto producto) {
+
+        if (producto.getId() == null) {
+            producto.setId(idGenerator.getAndIncrement());
+        }
+
+        dataStore.put(producto.getId(), producto);
+
+        return producto;
+    }
+
+    @Override
+    public List<Producto> buscarPorCategoria(Long categoriaId) {
+
+        return dataStore.values()
+                .stream()
+                .filter(p -> p.getCategoria().getId().equals(categoriaId))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Producto> buscarPorNombre(String nombre) {
+
+        return dataStore.values()
+                .stream()
+                .filter(p -> p.getNombre().toLowerCase()
+                        .contains(nombre.toLowerCase()))
+                .collect(Collectors.toList());
+    }
+
+}

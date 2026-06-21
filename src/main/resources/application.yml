@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: tp5-inventario
+
+inventario:
+  stock:
+    minimo: 10
+    critico: 3
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
